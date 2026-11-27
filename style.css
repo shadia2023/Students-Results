@@ -1,0 +1,477 @@
+/* =====================================
+   1. GENERAL SETTINGS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --dark: #123D2B;
+    --green: #26734D;
+    --main: #399968;
+    --light: #79BD91;
+    --mint: #DDF2E3;
+    --cream: #F5FAF3;
+    --gold: #D4B66A;
+    --text: #244C37;
+    --muted: #758B7D;
+    --white: #FFFFFF;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    padding: 35px 15px;
+    color: var(--text);
+
+    background:
+        radial-gradient(circle at 10% 15%, rgba(95, 176, 120, .35), transparent 30%),
+        radial-gradient(circle at 90% 85%, rgba(190, 224, 174, .65), transparent 35%),
+        linear-gradient(135deg, #C8E6D0, #EAF5E9, #B7DCC1);
+
+    background-attachment: fixed;
+    position: relative;
+}
+
+/* Decorative background circles */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+    filter: blur(2px);
+}
+
+body::before {
+    width: 250px;
+    height: 250px;
+    background: rgba(55, 139, 91, .12);
+    top: 5%;
+    right: 5%;
+}
+
+body::after {
+    width: 320px;
+    height: 320px;
+    background: rgba(212, 182, 106, .15);
+    bottom: 3%;
+    left: 3%;
+}
+
+
+/* =====================================
+   2. MAIN CONTAINER
+===================================== */
+
+.main-container {
+    max-width: 1180px;
+
+    background: rgba(255, 255, 255, .72);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    border: 1px solid rgba(255, 255, 255, .9);
+    border-radius: 30px;
+
+    padding: 35px;
+
+    box-shadow:
+        0 25px 60px rgba(23, 79, 48, .13),
+        inset 0 1px 0 rgba(255, 255, 255, .9);
+}
+
+
+/* =====================================
+   3. HEADER
+===================================== */
+
+.header-section {
+    margin-bottom: 35px;
+}
+
+.header-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+.header-image {
+    width: 115px;
+    height: auto;
+    max-width: 30%;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 10px rgba(35, 100, 60, .15));
+    transition: .35s ease;
+}
+
+.header-image:hover {
+    transform: scale(1.08) rotate(-4deg);
+}
+
+.header-text {
+    text-align: left;
+}
+
+.top-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 16px;
+    border-radius: 30px;
+
+    background: #DCEFE1;
+    color: var(--green);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    border: 1px solid #C7E3CF;
+}
+
+.main-title {
+    color: var(--dark);
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin: 10px 0 3px;
+}
+
+.main-title span {
+    color: var(--main);
+}
+
+.subtitle {
+    color: var(--green);
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 8px;
+}
+
+
+/* =====================================
+   4. STATISTICS
+===================================== */
+
+.stats-section {
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+
+    padding: 24px;
+    border-radius: 21px;
+
+    text-align: center;
+
+    background: linear-gradient(135deg, #FFFFFF, #E2F3E6);
+    border: 1px solid #CDE6D3;
+
+    box-shadow: 0 8px 22px rgba(34, 103, 61, .08);
+
+    transition: .3s ease;
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(82, 165, 108, .09);
+    top: -40px;
+    right: -30px;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(34, 103, 61, .15);
+}
+
+.stat-card i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    background: #D5EEDB;
+    color: var(--green);
+
+    border-radius: 16px;
+    font-size: 25px;
+}
+
+.stat-card h3 {
+    font-size: 31px;
+    font-weight: 800;
+    color: var(--dark);
+    margin: 12px 0 3px;
+}
+
+.stat-card p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+}/* =====================================
+   5. CONTENT CARDS
+===================================== */
+
+.content-card {
+    height: 100%;
+
+    padding: 26px;
+
+    background: rgba(255, 255, 255, .83);
+
+    border: 1px solid rgba(96, 166, 112, .2);
+    border-radius: 23px;
+
+    box-shadow: 0 10px 28px rgba(30, 90, 50, .07);
+
+    transition: .3s ease;
+}
+
+.content-card:hover {
+    box-shadow: 0 15px 35px rgba(30, 90, 50, .11);
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    color: var(--dark);
+    font-size: 19px;
+    font-weight: 700;
+
+    margin-bottom: 24px;
+}
+
+.heading-icon {
+    color: var(--main);
+    font-size: 24px;
+}
+
+
+/* =====================================
+   6. FORM INPUTS
+===================================== */
+
+.form-label {
+    display: block;
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-label i {
+    color: var(--main);
+    margin-right: 5px;
+}
+
+.custom-input {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border-radius: 13px;
+    border: 1px solid #D4E7D8;
+
+    background: #F7FBF7;
+
+    color: var(--dark);
+    font-size: 13px;
+
+    transition: .3s ease;
+}
+
+.custom-input::placeholder {
+    color: #A3B6A8;
+}
+
+.custom-input:focus {
+    background: white;
+    border-color: var(--main);
+
+    box-shadow: 0 0 0 4px rgba(57, 153, 104, .13);
+
+    outline: none;
+}
+
+
+/* =====================================
+   7. BUTTONS
+===================================== */
+
+.primary-btn,
+.mercy-btn {
+    border: none;
+    border-radius: 14px;
+
+    padding: 14px 20px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    color: white;
+    cursor: pointer;
+
+    transition: .3s ease;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #399968, #175A3A);
+
+    box-shadow: 0 7px 17px rgba(32, 110, 66, .22);
+}
+
+.mercy-btn {
+    background: linear-gradient(135deg, #D2B66B, #A58A43);
+
+    box-shadow: 0 7px 17px rgba(165, 138, 67, .2);
+}
+
+.primary-btn:hover,
+.mercy-btn:hover {
+    color: white;
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+}
+
+.primary-btn:active,
+.mercy-btn:active {
+    transform: scale(.98);
+}
+
+
+/* =====================================
+   8. ERROR AND SUCCESS MESSAGES
+===================================== */
+
+.error-message,
+.success-message {
+    padding: 13px 15px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.error-message {
+    color: #A52D35;
+    background: #FCE8E9;
+    border: 1px solid #F3C5C8;
+}
+
+.success-message {
+    color: #21683E;
+    background: #E1F4E6;
+    border: 1px solid #BDE3C7;
+}
+
+
+/* =====================================
+   9. STUDENTS LIST
+===================================== */
+
+.empty-state {
+    padding: 32px 15px;
+
+    background: #F1F8F2;
+    border: 1px dashed #B9D9C0;
+
+    border-radius: 17px;
+
+    text-align: center;
+    color: var(--muted);
+}
+
+.empty-state i {
+    display: block;
+    color: var(--light);
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.empty-state p {
+    font-size: 13px;
+    margin: 0;
+}
+
+.student-item {
+    background: linear-gradient(135deg, #FFFFFF, #F0F8F1);
+
+    border: 1px solid #D6E9D9;
+    border-left: 5px solid var(--main);
+
+    border-radius: 16px;
+    padding: 18px;
+
+    margin-bottom: 14px;
+
+    transition: .3s ease;
+}
+
+.student-item:hover {
+    transform: translateX(4px);
+    box-shadow: 0 8px 20px rgba(34, 103, 61, .1);
+}
+
+.score-pill {
+    display: inline-block;
+
+    background: #E0F1E4;
+    color: #286A45;
+
+    border-radius: 30px;
+    padding: 7px 12px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    margin: 4px 3px;
+}
+
+.registered-count {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px 17px;
+
+    border-radius: 14px;
+    background: #DDF0E1;
+
+    color: var(--dark);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    margin-top: 20px;
+}
+
+
+/* =====================================
+   10. MERCY COMMITTEE
+===================================== */
+
+.mercy-section {
+    border-top: 4px solid var(--gold);
+}
